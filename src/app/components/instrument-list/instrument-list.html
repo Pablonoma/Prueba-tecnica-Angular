@@ -1,0 +1,31 @@
+<p-table [value]="instruments" selectionMode="single" (onRowSelect)="onRowSelect($event.data)" dataKey="codeInstrument"
+  [paginator]="true" [rows]="10" [responsiveLayout]="'scroll'">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Nombre</th>
+      <th>Último</th>
+      <th>Monto (MM) (%)</th>
+      <th>Var 30d</th>
+      <th>Año actual</th>
+      <th>12 meses</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-instrument>
+    <tr [pSelectableRow]="instrument">
+      <td>{{ instrument.name }}</td>
+      <td>{{ instrument.lastPrice | number:'1.2-2' }}</td>
+      <td [ngClass]="{ 'text-red-500': instrument.pctDay < 0, 'text-green-500': instrument.pctDay > 0 }">
+        {{ instrument.pctDay | number:'1.2-2' }}%
+      </td>
+      <td [ngClass]="{ 'text-red-500': instrument.pct30D < 0, 'text-green-500': instrument.pct30D > 0 }">
+        {{ instrument.pct30D | number:'1.2-2' }}%
+      </td>
+      <td [ngClass]="{ 'text-red-500': instrument.pctCY < 0, 'text-green-500': instrument.pctCY > 0 }">
+        {{ instrument.pctCY | number:'1.2-2' }}%
+      </td>
+      <td [ngClass]="{ 'text-red-500': instrument.pct1Y < 0, 'text-green-500': instrument.pct1Y > 0 }">
+        {{ instrument.pct1Y | number:'1.2-2' }}%
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

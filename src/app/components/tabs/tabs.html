@@ -1,0 +1,11 @@
+<div class="tabs">
+  <div class="flex space-x-4 border-b border-gray-900 mt-6">
+    <p-button
+    severity="secondary"
+      *ngFor="let t of tabs"
+      [label]="t"
+      (onClick)="change(t)"
+      [styleClass]="t === active ? 'bg-black text-white border-b-2 border-blue-500' : 'bg-black text-white hover:bg-gray-800'"
+    ></p-button>
+  </div>
+</div>

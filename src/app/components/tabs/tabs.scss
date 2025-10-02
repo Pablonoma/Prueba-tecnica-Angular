@@ -1,0 +1,14 @@
+.tabs {
+  .active {
+    font-weight: 500; 
+  }
+
+  button {
+    transition: background-color 0.3s, border-bottom-color 0.3s; 
+    outline: none; 
+  }
+
+  .border-b-2 {
+    border-bottom-width: 2px; 
+  }
+}

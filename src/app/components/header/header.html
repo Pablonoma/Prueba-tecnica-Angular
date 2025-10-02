@@ -1,0 +1,13 @@
+<div *ngIf="instrument() as instr; else noSelection" class="header p-2 bg-gray-800">
+  <h2 class="text-xl">{{ instr.name }} ({{ instr.codeInstrument }})</h2>
+  <p class="text-sm">
+    Precio actual: <strong>{{ instr.lastPrice | number:'1.2-2' }}</strong>
+    <span [ngClass]="{ 'text-red-500': instr.pctDay < 0, 'text-green-500': instr.pctDay > 0 }">
+      ({{ instr.pctDay | number:'1.2-2' }}%)
+    </span>
+  </p>
+</div>
+
+<ng-template #noSelection>
+  <div class="p-2 bg-gray-800 text-center text-gray-400">Seleccione una opción</div>
+</ng-template>

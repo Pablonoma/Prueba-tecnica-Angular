@@ -1,0 +1,36 @@
+@import "primeicons/primeicons.css";
+
+.search-bar {
+  width: 100%;
+  position: relative; 
+
+  input {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    padding-left: 2.5rem; 
+  }
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: #9ca3af;
+  }
+
+  .p-inputtext {
+    &::placeholder {
+      color: #9ca3af;
+    }
+    &:focus {
+      box-shadow: none;
+      border: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}

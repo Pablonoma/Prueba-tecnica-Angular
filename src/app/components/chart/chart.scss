@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  padding: 1rem;
+  background-color: #1a1a1a;
+}
+
+.chart-container {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+p-button {
+  margin: 0 !important; 
+  box-shadow: none !important; 
+}

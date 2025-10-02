@@ -1,0 +1,8 @@
+<div *ngIf="summaryData" class="p-2 bg-gray-800 text-white">
+  <h3 class="text-lg">Resumen: {{ selected?.name || 'Sin selección' }}</h3>
+  <p>Mercado: {{ summaryData.info.marketName }}</p>
+  <p>Apertura: {{ summaryData.price.openPrice | number:'1.2-2' }}</p>
+  <p>Máximo: {{ summaryData.price.maxDay | number:'1.2-2' }}</p>
+  <p>Mínimo: {{ summaryData.price.minDay | number:'1.2-2' }}</p>
+</div>
+<p *ngIf="!summaryData" class="p-2 bg-gray-800 text-center text-gray-400">Seleccione para ver el resumen.</p>

@@ -1,0 +1,37 @@
+<div class="chart-container">
+  <canvas baseChart [data]="chartData()" [options]="chartOptions" type="line"></canvas>
+  <div class="flex gap-2 mt-2">
+    <p-button
+    variant="outlined"
+      [label]="'1D'"
+      (click)="store.setPeriod('1D')"
+      severity="info"
+    ></p-button>
+    <p-button
+    variant="outlined"
+      [label]="'1M'"
+      (click)="store.setPeriod('1M')"
+      severity="info"
+    ></p-button>
+    <p-button
+    variant="outlined"
+      [label]="'3M'"
+      (click)="store.setPeriod('3M')"
+      severity="info"
+    ></p-button>
+    <p-button
+    variant="outlined"
+      [label]="'6M'"
+      (click)="store.setPeriod('6M')"
+      severity="info"
+    ></p-button>
+    <p-button
+    variant="outlined"
+      [label]="'1A'"
+      (click)="store.setPeriod('1A')"
+      severity="info"
+    ></p-button>
+  </div>
+</div>
+<p *ngIf="!(chartData() && chartData().labels && chartData().labels.length > 0)" class="text-center text-gray-400">
+</p>

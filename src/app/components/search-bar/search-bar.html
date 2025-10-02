@@ -1,0 +1,11 @@
+<div class="search-bar flex items-center bg-gray-800 rounded-lg p-3 shadow-md w-full">
+  <i class="pi pi-search text-white mr-2" style="font-size: 1.5rem"></i>
+  <input
+    type="text"
+    pInputText
+    [(ngModel)]="value"
+    (keyup.enter)="onSearch()"
+    placeholder="Buscar..."
+    class="flex-1 bg-transparent text-white border-0 focus:outline-none text-base w-full"
+  />
+</div>

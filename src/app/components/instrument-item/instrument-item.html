@@ -1,0 +1,13 @@
+<!-- src/app/components/instrument-item/instrument-item.html -->
+<div class="flex justify-between items-center p-2 border-b border-gray-700">
+  <div class="font-semibold">
+    {{ instrument.name }} ({{ instrument.codeInstrument }})
+  </div>
+  <div>
+    Precio: {{ instrument.lastPrice | number:'1.2-2' }}
+  </div>
+  <div [ngClass]="{ 'text-red-500': instrument.pctDay < 0, 'text-green-500': instrument.pctDay > 0 }">
+    Variación Día: {{ instrument.pctDay | number:'1.2-2' }}%
+  </div>
+</div>
+
